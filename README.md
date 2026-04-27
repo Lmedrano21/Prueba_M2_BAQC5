@@ -1,4 +1,4 @@
-# Landing Page – Banda de Rock (Eventos y Promoción) Shattered Riffs
+# Landing Page – Band de Rock - Shattered Riffs
 
 A website showcasing event and media.
 
