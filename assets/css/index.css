@@ -1,0 +1,1193 @@
+@charset "UTF-8";
+/* Importa la fuente Libre Franklin de Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,100..900;1,100..900&display=swap");
+/* 
+VARIABLES DE COLOR - Define colores reutilizables en todo el SCSS */
+/* Color de fondo principal  */
+/* Color de fondo para tarjetas  */
+/* Color de acento principal  */
+/* Versión más clara del acento para estados hover */
+/* Texto principal contraste */
+/* Texto secundario para descripciones y textos auxiliares */
+/* Texto oscuro usado en navegación */
+/* Color de bordes para separadores */
+* {
+  /* Elimina márgenes externos por defecto */
+  margin: 0;
+  /* Elimina relleno interno por defecto*/
+  padding: 0;
+  /* Incluye padding y border en el cálculo del ancho/alto total */
+  box-sizing: border-box;
+  /* Define la tipografía todo el sitio */
+  font-family: "Libre Franklin", sans-serif;
+}
+
+/* Body: contenedor principal del documento HTML */
+body {
+  /* Aplica el fondo oscuro definido en la variable de color */
+  background-color: #0b0b0f;
+  /* Define el color de texto principal en blanco para contraste */
+  color: #fff;
+  /* Espaciado entre líneas: 1.6 líneas proporciona buena legibilidad */
+  line-height: 1.6;
+  /* Evita que aparezca barra de scroll horizontal innecesaria */
+  overflow-x: hidden;
+}
+
+/* CONTENEDOR - Clase reutilizable para centrar contenido*/
+/* Centra el contenido y establece un ancho máximo para mejor legibilidad */
+.container {
+  /* Ancho máximo en pantallas grandes para evitar líneas demasiado largas */
+  max-width: 1200px;
+  /* Establece márgenes automáticos derecha e izquierda para centrar horizontalmente */
+  margin: 0 auto;
+  /* Relleno lateral responsivo: evita que el contenido toque los bordes en móviles */
+  padding: 0 20px;
+}
+
+header {
+  /* Activa Flexbox para alinear elementos de forma flexible */
+  display: flex;
+  /* Distribuye espacio: logo a la izquierda, navegación a la derecha */
+  justify-content: space-between;
+  /* Alinea verticalmente todos los elementos al centro */
+  align-items: center;
+  /* Espaciado: 20px arriba/abajo, 50px izquierda/derecha */
+  padding: 20px 50px;
+  /* Fondo oscuro igual al del body para consistencia */
+  background-color: #0b0b0f;
+  /* Sombra sutil: da profundidad visual separando navbar del contenido */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  /* Mantiene la navbar visible incluso al hacer scroll */
+  position: sticky;
+  /* Fija la posición en la parte superior de la pantalla */
+  top: 0;
+  /* Asegura que esté sobre otros elementos (dropdown, modal, etc) */
+  z-index: 100;
+}
+header .menu-btn {
+  display: none;
+  color: white;
+  padding: 15px 20px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+header .menu-btn:hover {
+  background-color: rgb(251, 251, 251);
+  color: #8b0101;
+}
+header {
+  /* Estilos para el logo de la marca */
+}
+header .logo {
+  /* Tamaño de letra grande y visible */
+  font-size: 24px;
+  /* Texto en negrita para destacar */
+  font-weight: bold;
+  /* Color verde acento definido en variables */
+  color: #8b0101;
+  /* Espaciado entre letras para elegancia tipográfica */
+  letter-spacing: 1px;
+  /* Suaviza todos los cambios de estilo en 0.3 segundos */
+  transition: all 0.3s ease;
+  /* Estilos cuando el mouse está sobre el logo */
+}
+header .logo:hover {
+  /* Cambia a verde más claro al pasar el mouse */
+  color: #c03030;
+  /* Crea un efecto de brillo/resplandor alrededor del texto */
+  text-shadow: 0 0 10px rgba(179, 15, 15, 0.5);
+}
+header {
+  /* Estilos para el contenedor de navegación */
+}
+header nav {
+  /* Alinea los links de navegación horizontalmente */
+  display: flex;
+  /* Espacio entre cada link de navegación */
+  gap: 30px;
+  /* Estilos para cada enlace dentro de nav */
+}
+header nav a {
+  /* Elimina la línea subrayada por defecto de los enlaces */
+  text-decoration: none;
+  /* Color blanco para los links */
+  color: #fff;
+  /* Grosor medio de la fuente */
+  font-weight: 500;
+  /* Tamaño de letra estándar */
+  font-size: 16px;
+  /* Transición suave de 0.3 segundos para cambios de estilo */
+  transition: 0.3s ease;
+  /* Position relativo necesario para que funcione ::after */
+  position: relative;
+  /* Crea un pseudo-elemento para efecto de subrayado animado */
+}
+header nav a::after {
+  /* Crea un elemento invisible (vacío) */
+  content: "";
+  /* Se posiciona relativo a su elemento padre (el link) */
+  position: absolute;
+  /* 5 píxeles debajo del texto */
+  bottom: -5px;
+  /* Comienza desde la izquierda del elemento */
+  left: 0;
+  /* Inicia con ancho 0 (invisible) */
+  width: 0;
+  /* Altura del subrayado: 2 píxeles */
+  height: 2px;
+  /* Color del subrayado: verde acento */
+  background-color: #8b0101;
+  /* Anima el cambio de ancho suavemente */
+  transition: width 0.3s ease;
+}
+header nav a {
+  /* Estilos cuando el mouse está sobre el link */
+}
+header nav a:hover {
+  /* Cambia el color del texto a verde acento */
+  color: #8b0101;
+  /* El subrayado se expande al ancho del texto */
+}
+header nav a:hover::after {
+  /* El subrayado se expande al 100% del ancho del link */
+  width: 100%;
+}
+
+.hero {
+  /* Altura igual al 100% de la ventana del navegador */
+  height: 100vh;
+  /* Activa Flexbox para centrar el contenido */
+  display: flex;
+  /* Centra el contenido horizontalmente */
+  justify-content: center;
+  /* Centra el contenido verticalmente */
+  align-items: center;
+  /* Gradiente diagonal: de color oscuro a gris oscuro para profundidad */
+  background: linear-gradient(135deg, #0b0b0f 0%, #1a1722 100%), url("https://www.jamzone.com/es/blog/1626-como-el-rock-convirtio-los-conciertos-en-espectaculos-explosivos.html"); /* Color de texto blanco */
+  color: #fff;
+  /* Relleno: 40px arriba/abajo, 20px izquierda/derecha */
+  padding: 40px 20px;
+  /* Contenedor principal del contenido hero */
+}
+.hero .hero-content {
+  /* Alinea los items al inicio vertical */
+  align-items: center;
+  /* El contenido ocupa todo el ancho disponible */
+  width: 100%;
+  /* Ancho máximo para que no sea demasiado ancho en pantallas grandes */
+  max-width: 1200px;
+  /* Título principal */
+}
+.hero .hero-content h2 {
+  /* Tamaño muy grande: 4 veces el tamaño base (64px) */
+  font-size: 4rem;
+  /* Margen inferior para separar del párrafo */
+  margin-bottom: 20px;
+  /* Peso máximo de fuente: muy negrita */
+  font-weight: 900;
+  /* Color verde acento */
+  color: #8b0101;
+}
+.hero .hero-content {
+  /* Párrafo descripción principal */
+}
+.hero .hero-content p {
+  /* Tamaño de letra más grande */
+  font-size: 1.2rem;
+  /* Margen inferior para separar del siguiente elemento */
+  margin-bottom: 30px;
+  /* Color gris para texto secundario */
+  color: #999;
+  /* Espaciado entre líneas: 1.8 proporciona buena legibilidad */
+  line-height: 1.8;
+}
+.hero .hero-content a {
+  text-decoration: none;
+  /* Relleno del botón */
+  padding: 15px 40px;
+  /* Fondo v */
+  background-color: #8b0101;
+  /* Texto blanco */
+  color: white;
+  /* Quita el borde default del navegador */
+  border: none;
+  /* Esquinas ligeramente redondeadas */
+  border-radius: 5px;
+  /* Tamaño de fuente */
+  font-size: 1rem;
+  /* Texto en negrita */
+  font-weight: 600;
+  /* Cambia el cursor a manita */
+  cursor: pointer;
+  /* Transición suave */
+  transition: all 0.3s ease;
+  /* Necesario para el efecto de ondas */
+  position: relative;
+  /* Oculta la onda que sale del botón */
+  overflow: hidden;
+  /* Crea un efecto de onda que se expande en hover */
+}
+.hero .hero-content a::before {
+  /* Elemento invisible que será la onda */
+  content: "";
+  /* Se posiciona absolutamente desde el botón */
+  position: absolute;
+  /* En el centro vertical */
+  top: 50%;
+  /* En el centro horizontal */
+  left: 50%;
+  /* Comienza con tamaño 0 */
+  width: 0;
+  height: 0;
+  /* Forma circular */
+  border-radius: 50%;
+  /* Fondo blanco semitransparente */
+  background: rgba(255, 255, 255, 0.3);
+  /* Centra la onda */
+  transform: translate(-50%, -50%);
+  /* Anima el crecimiento lentamente */
+  transition: width 0.6s, height 0.6s;
+}
+.hero .hero-content a {
+  /* Efecto hover del botón */
+}
+.hero .hero-content a:hover {
+  /* Verde más claro */
+  background-color: #c03030;
+  /* Sube el botón 3px */
+  transform: translateY(-3px);
+  /* Sombra */
+  box-shadow: 0 10px 20px rgba(179, 18, 15, 0.3);
+}
+.hero .hero-content a {
+  /* Efecto cuando está presionado */
+}
+.hero .hero-content a:active {
+  /* Menos elevación cuando está presionado */
+  transform: translateY(-1px);
+}
+
+.events_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  height: 50vh;
+  color: #fff;
+  padding: 40px 20px;
+}
+.events_container h2 {
+  /* Tamaño muy grande: 4 veces el tamaño base (64px) */
+  font-size: 3rem;
+  /* Margen inferior para separar del párrafo */
+  margin-bottom: 20px;
+  /* Color accent */
+  color: #8b0101;
+}
+.events_container .events__table {
+  align-items: center;
+  border: 1px solid #8b0101;
+  width: 50%;
+  text-align: center;
+  border-collapse: collapse;
+  padding: 10px;
+}
+.events_container .events__table tr:hover {
+  background-color: #1A1722;
+}
+.events_container .events__table .btn_table {
+  text-decoration: none;
+  /* Relleno del botón */
+  padding: 8px 15px;
+  /* Fondo v */
+  background-color: #8b0101;
+  /* Texto blanco */
+  color: white;
+  /* Quita el borde default del navegador */
+  border: none;
+  /* Esquinas ligeramente redondeadas */
+  border-radius: 5px;
+  /* Tamaño de fuente */
+  font-size: 1rem;
+  /* Texto en negrita */
+  font-weight: 600;
+  /* Cambia el cursor a manita */
+  cursor: pointer;
+  /* Transición suave */
+  transition: all 0.3s ease;
+  /* Necesario para el efecto de ondas */
+  position: relative;
+  /* Oculta la onda que sale del botón */
+  overflow: hidden;
+  /* Espaciado entre líneas: 1.8 proporciona buena legibilidad */
+  line-height: 1.8;
+  /* Crea un efecto de onda que se expande en hover */
+}
+.events_container .events__table .btn_table::before {
+  /* Elemento invisible que será la onda */
+  content: "";
+  /* Se posiciona absolutamente desde el botón */
+  position: absolute;
+  /* En el centro vertical */
+  top: 50%;
+  /* En el centro horizontal */
+  left: 50%;
+  /* Comienza con tamaño 0 */
+  width: 0;
+  height: 0;
+  /* Forma circular */
+  border-radius: 50%;
+  /* Fondo blanco semitransparente */
+  background: rgba(255, 255, 255, 0.3);
+  /* Centra la onda */
+  transform: translate(-50%, -50%);
+  /* Anima el crecimiento lentamente */
+  transition: width 0.6s, height 0.6s;
+}
+.events_container .events__table .btn_table {
+  /* Efecto hover del botón */
+}
+.events_container .events__table .btn_table:hover {
+  /* Verde más claro */
+  background-color: #c03030;
+  /* Sube el botón 3px */
+  transform: translateY(-3px);
+  /* Sombra */
+  box-shadow: 0 10px 20px rgba(179, 18, 15, 0.3);
+}
+.events_container .events__table .btn_table {
+  /* Efecto cuando está presionado */
+}
+.events_container .events__table .btn_table:active {
+  /* Menos elevación cuando está presionado */
+  transform: translateY(-1px);
+}
+
+.about_container {
+  /* Relleno: 80px arriba/abajo, 20px izquierda/derecha */
+  padding: 80px 20px;
+  /* Gradiente vertical: de oscuro a más claro */
+  background: linear-gradient(180deg, #0b0b0f 0%, #1A1722 100%);
+  /* Título de la sección */
+}
+.about_container .section-title {
+  /* Tamaño grande para destacar */
+  font-size: 3rem;
+  /* Centra el texto horizontalmente */
+  text-align: center;
+  /* Margen inferior para separar del contenido */
+  margin-bottom: 60px;
+  /* Color verde acento */
+  color: #8b0101;
+  /* Necesario para que el pseudo-elemento ::after funcione */
+  position: relative;
+  /* Espacio inferior dentro del elemento para el decorador */
+  padding-bottom: 20px;
+  /* Crea una línea decorativa debajo del título */
+}
+.about_container .section-title::after {
+  /* Crea un elemento invisible que será la línea */
+  content: "";
+  /* Se posiciona relativo al elemento padre */
+  position: absolute;
+  /* Pone la línea en la parte inferior */
+  bottom: 0;
+  /* Centra horizontalmente */
+  left: 50%;
+  /* Mueve el origen al 50% (centro) */
+  transform: translateX(-50%);
+  /* Ancho de la línea: 60px */
+  width: 60px;
+  /* Altura de la línea: 4px */
+  height: 4px;
+  /* Gradiente de color verde a transparente */
+  background: linear-gradient(90deg, #8b0101, transparent);
+  /* Esquinas ligeramente redondeadas */
+  border-radius: 2px;
+}
+.about_container {
+  /* Contenedor del contenido About us */
+}
+.about_container .about-content {
+  /* Crea un grid con 2 columnas */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Espacio entre columnas */
+  gap: 60px;
+  /* Alinea los items al inicio vertical */
+  align-items: start;
+  /* Columna derecha: img*/
+}
+.about_container .about-content .about-img {
+  /* Centrador flexible para la imagen */
+  display: flex;
+  /* Centra la imagen horizontalmente */
+  justify-content: center;
+  /* Centra la imagen verticalmente */
+  align-items: center;
+}
+.about_container .about-content .about-img img {
+  /* Ancho de la imagen: 300 píxeles */
+  width: 500px;
+  /* Alto de la imagen: 300 píxeles (hace un cuadrado) */
+  height: 500px;
+  border: 3px solid #8b0101;
+  /* Asegura que la imagen no se deforme al recortarse */
+  object-fit: cover;
+}
+.about_container {
+  /* Columna izquierda: texto  */
+}
+.about_container .about-text {
+  /* Subtítulo (h2) */
+}
+.about_container .about-text h2 {
+  /* Tamaño grande para destacar */
+  font-size: 5rem;
+  /* Centra el texto horizontalmente */
+  text-align: left;
+  /* Margen inferior para separar del contenido */
+  margin-bottom: 60px;
+  /* Color verde acento */
+  color: #8b0101;
+  /* Necesario para que el pseudo-elemento ::after funcione */
+  position: relative;
+  /* Espacio inferior dentro del elemento para el decorador */
+  padding-bottom: 20px;
+  /* Crea una línea decorativa debajo del título */
+}
+.about_container .about-text h2::after {
+  /* Crea un elemento invisible que será la línea */
+  content: "";
+  /* Se posiciona relativo al elemento padre */
+  position: absolute;
+  /* Pone la línea en la parte inferior */
+  bottom: 0;
+  /* Centra horizontalmente */
+  left: 50%;
+  /* Mueve el origen al 50% (centro) */
+  transform: translateX(-50%);
+  /* Ancho de la línea: 60px */
+  width: 500px;
+  /* Altura de la línea: 4px */
+  height: 4px;
+  /* Gradiente de color verde a transparente */
+  background: linear-gradient(90deg, #8b0101, transparent);
+  /* Esquinas ligeramente redondeadas */
+  border-radius: 2px;
+}
+.about_container .about-text {
+  /* Párrafos de descripción */
+}
+.about_container .about-text p {
+  /* Tamaño de fuente un poco más grande */
+  font-size: 1.1rem;
+  /* Color gris para texto secundario */
+  color: #999;
+  /* Margen inferior entre párrafos */
+  margin-bottom: 25px;
+  /* Espaciado vertical entre líneas: mejora legibilidad */
+  line-height: 1.8;
+  /* Alinea el texto a ambos márgenes (justificado) */
+  text-align: justify;
+}
+.about_container .about-text {
+  /* Lista de referencias */
+}
+.about_container .about-text .list {
+  /* Quita los puntos/bullets por defecto */
+  list-style: none;
+  /* Cada elemento de la lista */
+}
+.about_container .about-text .list li {
+  /* Relleno: 12px arriba/abajo, 0 izquierda/derecha */
+  padding: 12px 0;
+  /* Espacio para dejar lugar al icono checkmark */
+  padding-left: 30px;
+  /* Necesario para posicionar el ::before */
+  position: relative;
+  /* Tamaño de letra */
+  font-size: 1.1rem;
+  /* Color gris para habilidades */
+  color: #999;
+  /* Crea un checkmark (➜) antes de cada elemento */
+}
+.about_container .about-text .list li::before {
+  /* Inserta un checkmark en lugar de punto */
+  content: "➜";
+  /* Se posiciona relativo al li */
+  position: absolute;
+  /* Alineado a la izquierda */
+  left: 0;
+  /* Color  */
+  color: #8b0101;
+  /* Checkmark en negrita */
+  font-weight: bold;
+  /* Tamaño del checkmark */
+  font-size: 1.3rem;
+}
+.about_container .about-text .list li:hover {
+  /* Cambia color mas claro
+  color: $color-accent-hover;
+  /* Crea un efecto de brillo/resplandor alrededor del texto */
+  text-shadow: 0 0 10px rgba(179, 15, 15, 0.5);
+}
+
+.media_container {
+  /* Relleno: 80px arriba/abajo, 20px izquierda/derecha */
+  padding: 80px 20px;
+  /* Gradiente vertical: de oscuro a más claro */
+  background: linear-gradient(180deg, #0b0b0f 0%, #1A1722 100%);
+}
+.media_container h2 {
+  /* Tamaño grande para destacar */
+  font-size: 4rem;
+  /* Centra el texto horizontalmente */
+  text-align: left;
+  /* Margen inferior para separar del contenido */
+  margin-bottom: 60px;
+  /* Color verde acento */
+  color: #8b0101;
+  /* Necesario para que el pseudo-elemento ::after funcione */
+  position: relative;
+  /* Espacio inferior dentro del elemento para el decorador */
+  padding-bottom: 20px;
+}
+.media_container .media_grid {
+  /* Crea un grid con 2 columnas */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Espacio entre columnas */
+  gap: 10px;
+}
+.media_container .media_grid .img_grid {
+  /* Crea un grid con 3 columnas */
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  /* Espacio entre columnas */
+  gap: 10px;
+  /* Alinea los items al inicio vertical */
+  align-items: start;
+}
+.media_container .media_grid .img_grid img {
+  /* Ancho de la imagen: 300 píxeles */
+  width: 300px;
+  /* Alto de la imagen: 300 píxeles (hace un cuadrado) */
+  height: 300px;
+  border: 3px solid #8b0101;
+  /* Asegura que la imagen no se deforme al recortarse */
+  object-fit: cover;
+}
+.media_container .media_grid .video_ {
+  position: relative;
+  padding-bottom: 56.25%;
+  /* Relación de aspecto 16:9 */
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
+}
+.media_container .media_grid .video_ iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.contact {
+  /* Relleno: 80px arriba/abajo, 20px izquierda/derecha */
+  padding: 80px 20px;
+  /* Gradiente vertical: gris a oscuro */
+  background: linear-gradient(180deg, #1A1722 0%, #0b0b0f 100%);
+  /* Título de la sección */
+}
+.contact .section-title {
+  /* Tamaño grande */
+  font-size: 3rem;
+  /* Centra el texto */
+  text-align: center;
+  /* Margen inferior */
+  margin-bottom: 60px;
+  /* Color verde acento */
+  color: #8b0101;
+  /* Para el pseudo-elemento decorativo */
+  position: relative;
+  /* Espacio para la línea */
+  padding-bottom: 20px;
+  /* Línea decorativa */
+}
+.contact .section-title::after {
+  /* Elemento decorativo */
+  content: "";
+  /* Posición absoluta */
+  position: absolute;
+  /* En la parte inferior */
+  bottom: 0;
+  /* Centrado horizontalmente */
+  left: 50%;
+  /* Ajusta al centro */
+  transform: translateX(-50%);
+  /* Ancho de la línea */
+  width: 60px;
+  /* Alto de la línea */
+  height: 4px;
+  /* Gradiente verde a transparente */
+  background: linear-gradient(90deg, #8b0101, transparent);
+  /* Esquinas redondeadas */
+  border-radius: 2px;
+}
+.contact {
+  /* Contenedor principal de contacto */
+}
+.contact .contact-content {
+  /* Grid con 2 columnas: info + formulario */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Espacio entre columnas */
+  gap: 60px;
+  /* Ancho máximo */
+  max-width: 1000px;
+  /* Centra el contenido */
+  margin: 0 auto;
+}
+.contact {
+  /* Columna izquierda: información de contacto */
+}
+.contact .contact-info {
+  /* Subtítulo */
+}
+.contact .contact-info h3 {
+  /* Tamaño grande */
+  font-size: 1.8rem;
+  /* Margen inferior */
+  margin-bottom: 15px;
+  /* Color verde acento */
+  color: #8b0101;
+}
+.contact .contact-info {
+  /* Párrafos de descripción (usando > para solo párrafos directos) */
+}
+.contact .contact-info p {
+  /* Texto gris */
+  color: #999;
+  /* Tamaño de fuente */
+  font-size: 1.1rem;
+  /* Margen inferior */
+  margin-bottom: 30px;
+  /* Espaciado entre líneas */
+  line-height: 1.8;
+}
+.contact .contact-info {
+  /* Contenedor de enlaces de contacto */
+}
+.contact .contact-info .contact-links {
+  /* Flex vertical */
+  display: flex;
+  /* Dirección: vertical (uno abajo del otro) */
+  flex-direction: column;
+  /* Espacio entre enlaces */
+  gap: 20px;
+  /* Cada enlace de contacto */
+}
+.contact .contact-info .contact-links .contact-link {
+  /* Flex horizontal para alinear icono y texto */
+  display: flex;
+  /* Centra verticalmente */
+  align-items: center;
+  /* Espacio entre icono y texto */
+  gap: 15px;
+  /* Relleno interno */
+  padding: 15px;
+  /* Fondo verde muy transparente */
+  background-color: rgba(179, 15, 15, 0.1);
+  /* Esquinas redondeadas */
+  border-radius: 8px;
+  /* Quita subrayado del enlace */
+  text-decoration: none;
+  /* Texto blanco */
+  color: #fff;
+  /* Transición suave */
+  transition: all 0.3s ease;
+  /* Borde izquierdo inicialmente transparente */
+  border-left: 3px solid transparent;
+  /* Icono (emoji o símbolo) */
+}
+.contact .contact-info .contact-links .contact-link .icon {
+  /* Tamaño del icono */
+  font-size: 1.5rem;
+}
+.contact .contact-info .contact-links .contact-link {
+  /* El último span es el texto */
+}
+.contact .contact-info .contact-links .contact-link span:last-child {
+  /* Texto en negrita */
+  font-weight: 500;
+}
+.contact .contact-info .contact-links .contact-link {
+  /* Efecto hover del enlace */
+}
+.contact .contact-info .contact-links .contact-link:hover {
+  /* Fondo verde más intenso */
+  background-color: rgba(255, 53, 53, 0.2);
+  /* Borde izquierdo verde */
+  border-left-color: #8b0101;
+  /* Se desplaza 5px a la derecha */
+  transform: translateX(5px);
+}
+.contact {
+  /* Columna derecha: formulario de contacto */
+}
+.contact .contact-form {
+  /* Flex vertical para apilar elementos */
+  display: flex;
+  /* Dirección: vertical */
+  flex-direction: column;
+  /* Espacio entre grupos de formulario */
+  gap: 20px;
+  /* Cada grupo de formulario (label + input) */
+}
+.contact .contact-form .form-group {
+  /* Flex vertical */
+  display: flex;
+  /* Dirección vertical */
+  flex-direction: column;
+  /* Espacio entre label e input */
+  gap: 8px;
+  /* Etiqueta del formulario */
+}
+.contact .contact-form .form-group label {
+  /* Texto en negrita */
+  font-weight: 600;
+  /* Texto blanco */
+  color: #fff;
+  /* Tamaño de fuente */
+  font-size: 0.95rem;
+}
+.contact .contact-form .form-group {
+  /* Estilos para inputs y textareas (formularios) */
+}
+.contact .contact-form .form-group input,
+.contact .contact-form .form-group textarea {
+  /* Relleno interno */
+  padding: 15px;
+  background-color: rgba(255, 255, 255, 0.05);
+  /* Borde gris oscuro */
+  border: 1px solid #2d2a2a;
+  /* Esquinas redondeadas */
+  border-radius: 5px;
+  /* Texto blanco */
+  color: #fff;
+  /* Fuente heredada del sitio */
+  font-family: inherit;
+  /* Tamaño de fuente */
+  font-size: 1rem;
+  /* Transición suave */
+  transition: all 0.3s ease;
+  /* Cuando el input está enfocado (clickeado) */
+}
+.contact .contact-form .form-group input:focus,
+.contact .contact-form .form-group textarea:focus {
+  /* Elimina el outline azul default */
+  outline: none;
+  /* Fondo verde suave */
+  background-color: rgba(238, 116, 116, 0.1);
+  /* Borde verde acento */
+  border-color: #8b0101;
+  /* Brillo verde alrededor */
+  box-shadow: 0 0 10px rgba(255, 29, 29, 0.3);
+}
+.contact .contact-form .form-group input,
+.contact .contact-form .form-group textarea {
+  /* Cuando pasa el mouse sobre el input */
+}
+.contact .contact-form .form-group input:hover,
+.contact .contact-form .form-group textarea:hover {
+  /* Borde se vuelve verde */
+  border-color: #8b0101;
+}
+.contact .contact-form .form-group {
+  /* Textarea específicamente */
+}
+.contact .contact-form .form-group textarea {
+  /* Permite cambiar solo la altura (no el ancho) */
+  resize: vertical;
+  /* Fuente consistente del sitio */
+  font-family: "Libre Franklin", sans-serif;
+}
+.contact .contact-form {
+  /* Botón de envío del formulario */
+}
+.contact .contact-form .btn-submit {
+  /* Margen superior para separar */
+  margin-top: 10px;
+  /* Ancho al 100% del contenedor */
+  width: 100%;
+  text-decoration: none;
+  /* Relleno del botón */
+  padding: 15px 40px;
+  /* Fondo v */
+  background-color: #8b0101;
+  /* Texto blanco */
+  color: white;
+  /* Quita el borde default del navegador */
+  border: none;
+  /* Esquinas ligeramente redondeadas */
+  border-radius: 5px;
+  /* Tamaño de fuente */
+  font-size: 1rem;
+  /* Texto en negrita */
+  font-weight: 600;
+  /* Cambia el cursor a manita */
+  cursor: pointer;
+  /* Transición suave */
+  transition: all 0.3s ease;
+  /* Necesario para el efecto de ondas */
+  position: relative;
+  /* Oculta la onda que sale del botón */
+  overflow: hidden;
+  /* Crea un efecto de onda que se expande en hover */
+}
+.contact .contact-form .btn-submit::before {
+  /* Elemento invisible que será la onda */
+  content: "";
+  /* Se posiciona absolutamente desde el botón */
+  position: absolute;
+  /* En el centro vertical */
+  top: 50%;
+  /* En el centro horizontal */
+  left: 50%;
+  /* Comienza con tamaño 0 */
+  width: 0;
+  height: 0;
+  /* Forma circular */
+  border-radius: 50%;
+  /* Fondo blanco semitransparente */
+  background: rgba(255, 255, 255, 0.3);
+  /* Centra la onda */
+  transform: translate(-50%, -50%);
+  /* Anima el crecimiento lentamente */
+  transition: width 0.6s, height 0.6s;
+}
+.contact .contact-form .btn-submit {
+  /* Efecto hover del botón */
+}
+.contact .contact-form .btn-submit:hover {
+  /* Verde más claro */
+  background-color: #c03030;
+  /* Sube el botón 3px */
+  transform: translateY(-3px);
+  /* Sombra */
+  box-shadow: 0 10px 20px rgba(179, 18, 15, 0.3);
+}
+.contact .contact-form .btn-submit {
+  /* Efecto cuando está presionado */
+}
+.contact .contact-form .btn-submit:active {
+  /* Menos elevación cuando está presionado */
+  transform: translateY(-1px);
+}
+
+.footer {
+  /* Relleno: 30px arriba/abajo, 20px izquierda/derecha */
+  padding: 30px 20px;
+  /* Centra el contenido */
+  text-align: center;
+  /* Fondo aún más oscuro que main */
+  background-color: #050409;
+  /* Borde superior para separar del contenido */
+  border-top: 1px solid #2d2a2a;
+  /* Color del texto gris */
+  color: #999;
+  /* Tamaño de fuente pequeño */
+  font-size: 0.95rem;
+}
+
+/*----------------------- MEDIA QUERIES ----------------------------*/
+/* ============ TABLETS (768px - 1024px) ============ */
+@media (max-width: 1024px) {
+  header {
+    padding: 15px 30px;
+  }
+  header .logo {
+    font-size: 22px;
+  }
+  header nav {
+    gap: 20px;
+  }
+  header nav a {
+    font-size: 14px;
+  }
+  .hero .hero-content h2 {
+    font-size: 3rem;
+  }
+  .hero .hero-content p {
+    font-size: 1.1rem;
+  }
+  .hero .hero-content a {
+    padding: 12px 30px;
+    font-size: 0.95rem;
+  }
+  .events_container {
+    height: auto;
+    padding: 40px 20px;
+  }
+  .events_container h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+  }
+  .events_container .events__table {
+    width: 80%;
+    font-size: 0.95rem;
+  }
+  .events_container .events__table td, .events_container .events__table th {
+    padding: 12px 8px;
+  }
+  .events_container .events__table .btn_table {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+  .about_container {
+    padding: 60px 20px;
+  }
+  .about_container .about-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .about_container .about-content .about-img img {
+    width: 350px;
+    height: 350px;
+  }
+  .about_container .about-text h2 {
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+  }
+  .about_container .about-text h2::after {
+    width: 300px;
+  }
+  .about_container .about-text p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  .media_container {
+    padding: 60px 20px;
+  }
+  .media_container h2 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+  }
+  .media_container .media_grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .media_container .media_grid .img_grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .media_container .media_grid .img_grid img {
+    width: 100%;
+    height: 250px;
+  }
+  .media_container .media_grid .video_ {
+    max-width: 100%;
+  }
+  .contact {
+    padding: 60px 20px;
+  }
+  .contact .contact-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    max-width: 100%;
+  }
+}
+/* ============ PANTALLAS ============ */
+@media (max-width: 768px) {
+  header {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+  header .menu-btn {
+    display: block;
+    background: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #8b0101;
+    padding: 10px;
+  }
+  header .logo {
+    font-size: 20px;
+  }
+  header nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    background-color: rgba(11, 11, 15, 0.98);
+    display: none;
+    padding: 20px;
+    gap: 15px;
+    border-bottom: 2px solid #8b0101;
+    z-index: 99;
+  }
+  header nav.active {
+    display: flex;
+  }
+  header nav.active a {
+    padding: 12px 0;
+    color: #fff;
+  }
+  .hero {
+    height: auto;
+    min-height: 60vh;
+    padding: 40px 20px;
+  }
+  .hero .hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+  }
+  .hero .hero-content p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+  .hero .hero-content a {
+    padding: 12px 30px;
+    font-size: 0.95rem;
+  }
+  .events_container {
+    height: auto;
+    padding: 40px 20px;
+    min-height: auto;
+  }
+  .events_container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+  }
+  .events_container .events__table {
+    width: 100%;
+    font-size: 0.85rem;
+    border: 1px solid #8b0101;
+    overflow-x: auto;
+    display: block;
+  }
+  .events_container .events__table thead {
+    display: none;
+  }
+  .events_container .events__table tbody {
+    display: block;
+  }
+  .events_container .events__table tr {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    border: 1px solid #8b0101;
+    padding: 15px;
+    border-radius: 5px;
+  }
+  .events_container .events__table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    align-items: center;
+  }
+  .events_container .events__table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #8b0101;
+    margin-right: 10px;
+  }
+  .events_container .events__table .btn_table {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+  }
+  .about_container {
+    padding: 50px 20px;
+  }
+  .about_container .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .about_container .about-content .about-img img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+  }
+  .about_container .about-text h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .about_container .about-text h2::after {
+    width: 250px;
+  }
+  .about_container .about-text p {
+    font-size: 0.95rem;
+    text-align: left;
+  }
+  .about_container .about-text .list li {
+    font-size: 1rem;
+  }
+  .media_container {
+    padding: 50px 20px;
+  }
+  .media_container h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .media_container .media_grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .media_container .media_grid .img_grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .media_container .media_grid .img_grid img {
+    width: 100%;
+    height: 200px;
+  }
+  .media_container .media_grid .video_ {
+    padding-bottom: 56.25%;
+    height: 0;
+  }
+  .contact {
+    padding: 50px 20px;
+  }
+  .contact .contact-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 100%;
+  }
+  .contact .contact-info h3 {
+    font-size: 1.5rem;
+  }
+  .contact .contact-info p {
+    font-size: 0.95rem;
+  }
+  .contact .contact-info .contact-links {
+    gap: 15px;
+  }
+  .contact .contact-info .contact-links .contact-link {
+    padding: 12px;
+  }
+  .contact .contact-form {
+    gap: 15px;
+  }
+  .contact .contact-form .form-group {
+    gap: 6px;
+  }
+  .contact .contact-form .form-group label {
+    font-size: 0.9rem;
+  }
+  .contact .contact-form .form-group input,
+  .contact .contact-form .form-group textarea {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+  .contact .contact-form .btn-submit {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/*# sourceMappingURL=index.css.map */
